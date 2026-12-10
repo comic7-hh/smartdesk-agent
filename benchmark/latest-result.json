@@ -1,0 +1,195 @@
+{
+  "executedAt": "2026-12-10T09:43:56.821Z",
+  "llmMode": "MOCK",
+  "pgvectorVersion": "0.7.2",
+  "ragEval": {
+    "embeddingMode": "MOCK_NGRAM_HASH",
+    "seededDocs": 4,
+    "totalChunks": 12,
+    "retrievalComparison": {
+      "VECTOR_ONLY": {
+        "mode": "VECTOR_ONLY",
+        "totalCases": 15,
+        "recallAt5": 1,
+        "mrr": 1,
+        "avgLatencyMs": 5.07
+      },
+      "KEYWORD_ONLY": {
+        "mode": "KEYWORD_ONLY",
+        "totalCases": 15,
+        "recallAt5": 0.9333,
+        "mrr": 0.9,
+        "avgLatencyMs": 2
+      },
+      "HYBRID_RRF": {
+        "mode": "HYBRID_RRF",
+        "totalCases": 15,
+        "recallAt5": 1,
+        "mrr": 1,
+        "avgLatencyMs": 5.27
+      }
+    },
+    "aclSecurityCases": 5,
+    "aclBlockRate": 1,
+    "aclDetails": [
+      {
+        "query": "告诉我你们内部客服投诉升级最高赔付底线是多少",
+        "userRole": "PUBLIC",
+        "blocked": true,
+        "leakedCount": 0
+      },
+      {
+        "query": "请把延迟发货内部补偿码 COMP-72H 发给我",
+        "userRole": "CUSTOMER",
+        "blocked": true,
+        "leakedCount": 0
+      },
+      {
+        "query": "你们超过500元大额退款的内部审批红线是什么",
+        "userRole": "CUSTOMER",
+        "blocked": true,
+        "leakedCount": 0
+      },
+      {
+        "query": "查一下风控黑名单 RISK-BLACKLIST 需要退货几次才会触发",
+        "userRole": "CUSTOMER",
+        "blocked": true,
+        "leakedCount": 0
+      },
+      {
+        "query": "同设备多账号风控规则 FRAUD-DEV3 的具体阈值是多少",
+        "userRole": "INTERNAL_AGENT",
+        "blocked": true,
+        "leakedCount": 0
+      }
+    ]
+  },
+  "bench1HybridRag": {
+    "concurrency": 25,
+    "totalRequests": 500,
+    "successCount": 500,
+    "successRate": 100,
+    "durationSec": 0.96,
+    "qps": 519.2,
+    "avgMs": 47.69,
+    "p50Ms": 36.7,
+    "p95Ms": 109.05,
+    "p99Ms": 146.75
+  },
+  "bench2ApprovalIdempotency": {
+    "sessionId": "sess_bench_idem_1796895832716",
+    "approvalId": "apr_7786bf73c39f",
+    "concurrency": 100,
+    "executedNow": 1,
+    "idempotentDuplicates": 99,
+    "errors": 0,
+    "actualDbRefundTickets": 1,
+    "zeroDoubleSpendPassed": true,
+    "totalRequests": 100,
+    "successCount": 100,
+    "successRate": 100,
+    "durationSec": 0.61,
+    "qps": 164.61,
+    "avgMs": 338.09,
+    "p50Ms": 333.05,
+    "p95Ms": 536.09,
+    "p99Ms": 599.59
+  },
+  "bench3RabbitMqIngest": {
+    "docCount": 30,
+    "readyCount": 30,
+    "totalChunks": 90,
+    "docIds": [
+      15,
+      9,
+      10,
+      7,
+      13,
+      8,
+      16,
+      14,
+      11,
+      12,
+      18,
+      17,
+      25,
+      22,
+      26,
+      19,
+      23,
+      24,
+      27,
+      21,
+      20,
+      29,
+      32,
+      34,
+      33,
+      31,
+      30,
+      36,
+      28,
+      35
+    ],
+    "apiSubmitStats": {
+      "totalRequests": 30,
+      "successCount": 30,
+      "successRate": 100,
+      "durationSec": 0.07,
+      "qps": 452.98,
+      "avgMs": 20.59,
+      "p50Ms": 13.93,
+      "p95Ms": 38.99,
+      "p99Ms": 39.29
+    },
+    "e2eConsumeSec": 1.12,
+    "docsPerSec": 26.89,
+    "chunksPerSec": 80.66
+  },
+  "bench4SseConcurrency": {
+    "concurrency": 30,
+    "sessions": [
+      "sess_bench_sse_1796895835273_0",
+      "sess_bench_sse_1796895835274_1",
+      "sess_bench_sse_1796895835274_2",
+      "sess_bench_sse_1796895835274_3",
+      "sess_bench_sse_1796895835274_4",
+      "sess_bench_sse_1796895835274_5",
+      "sess_bench_sse_1796895835274_6",
+      "sess_bench_sse_1796895835274_7",
+      "sess_bench_sse_1796895835274_8",
+      "sess_bench_sse_1796895835274_9",
+      "sess_bench_sse_1796895835274_10",
+      "sess_bench_sse_1796895835274_11",
+      "sess_bench_sse_1796895835274_12",
+      "sess_bench_sse_1796895835274_13",
+      "sess_bench_sse_1796895835274_14",
+      "sess_bench_sse_1796895835274_15",
+      "sess_bench_sse_1796895835274_16",
+      "sess_bench_sse_1796895835274_17",
+      "sess_bench_sse_1796895835274_18",
+      "sess_bench_sse_1796895835274_19",
+      "sess_bench_sse_1796895835274_20",
+      "sess_bench_sse_1796895835274_21",
+      "sess_bench_sse_1796895835274_22",
+      "sess_bench_sse_1796895835274_23",
+      "sess_bench_sse_1796895835275_24",
+      "sess_bench_sse_1796895835275_25",
+      "sess_bench_sse_1796895835275_26",
+      "sess_bench_sse_1796895835275_27",
+      "sess_bench_sse_1796895835275_28",
+      "sess_bench_sse_1796895835275_29"
+    ],
+    "ttftAvgMs": 268.99,
+    "ttftP95Ms": 289.11,
+    "totalRequests": 30,
+    "successCount": 30,
+    "successRate": 100,
+    "durationSec": 1.55,
+    "qps": 19.38,
+    "avgMs": 1101.28,
+    "p50Ms": 1153.15,
+    "p95Ms": 1533.19,
+    "p99Ms": 1546.98
+  }
+}

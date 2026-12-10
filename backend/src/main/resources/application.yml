@@ -1,0 +1,75 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smartdesk-agent
+
+  # 开发环境自动热重启配置 (配合 spring-boot-devtools)
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    livereload:
+      enabled: false
+
+  # PostgreSQL + pgvector
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:smartdesk}
+    username: ${POSTGRES_USER:smartdesk}
+    password: ${POSTGRES_PASSWORD:smartdesk_dev_pwd}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 5000
+
+  # Redis 7
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:smartdesk_redis_pwd}
+      timeout: 3s
+
+  # RabbitMQ 3.13
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:smartdesk}
+    password: ${RABBITMQ_PASSWORD:smartdesk_mq_pwd}
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 5
+        default-requeue-rejected: false
+
+  # Spring AI OpenAI 兼容配置 (默认给占位 Key，避免 Mock 模式下启动校验失败)
+  ai:
+    openai:
+      base-url: ${OPENAI_BASE_URL:https://api.deepseek.com}
+      api-key: ${OPENAI_API_KEY:sk-mock-placeholder}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:deepseek-chat}
+          temperature: 0.2
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+
+# SmartDesk 自定义业务配置
+smartdesk:
+  llm:
+    # true: 使用内置 Mock-LLM 流式仿真器 (零费用开发 & 高并发压测)
+    # false: 调用上方 spring.ai.openai 配置的真实大模型
+    mock-enabled: ${SMARTDESK_LLM_MOCK_ENABLED:true}
+    mock-ttft-ms: 150
+    mock-token-delay-ms: 15
+  rag:
+    embedding-dim: 1024
+    top-k: 5
+    rrf-k: 60
+
+logging:
+  level:
+    com.smartdesk.agent: INFO
