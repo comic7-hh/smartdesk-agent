@@ -1,5 +1,6 @@
-# SmartDesk 全栈生产一键部署编排（总内存硬上限 ~1.8GB，2C4G 云服务器友好）
-# 启动命令: docker-compose -f docker-compose.prod.yml up -d --build
+# SmartDesk 全栈 Docker Compose 编排（5 容器，总内存上限 ~1.8GB，2C4G 云服务器友好）
+# 一键启动:     docker-compose -f docker-compose.prod.yml up -d --build
+# 改代码自动重启: docker-compose -f docker-compose.prod.yml watch
 
 services:
   postgres:
@@ -11,6 +12,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-smartdesk}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartdesk_dev_pwd}
       TZ: Asia/Shanghai
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - smartdesk_pg_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -35,6 +38,8 @@ services:
       - "192mb"
       - --maxmemory-policy
       - "allkeys-lru"
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
     volumes:
       - smartdesk_redis_data:/data
     mem_limit: 256m
@@ -52,6 +57,9 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-smartdesk}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-smartdesk_mq_pwd}
       TZ: Asia/Shanghai
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
     volumes:
       - smartdesk_mq_data:/var/lib/rabbitmq
     mem_limit: 384m
@@ -75,6 +83,7 @@ services:
       rabbitmq:
         condition: service_healthy
     environment:
+      SERVER_PORT: 7777
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: ${POSTGRES_DB:-smartdesk}
@@ -93,8 +102,14 @@ services:
       OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-deepseek-chat}
       OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
     ports:
-      - "${BACKEND_PORT:-8080}:8080"
+      - "${BACKEND_PORT:-7777}:7777"
     mem_limit: 512m
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend/src
+        - action: rebuild
+          path: ./backend/pom.xml
 
   frontend:
     build:
@@ -103,10 +118,21 @@ services:
     container_name: smartdesk-frontend
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
       - "${FRONTEND_PORT:-8088}:80"
     mem_limit: 128m
+    develop:
+      watch:
+        - action: rebuild
+          path: ./frontend/src
+        - action: rebuild
+          path: ./frontend/index.html
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/nginx.conf
 
 volumes:
   smartdesk_pg_data:

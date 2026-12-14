@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 
-const BASE_URL = process.argv[2] || 'http://localhost:8080'
+const BASE_URL = process.argv[2] || 'http://localhost:7777'
 
 function percentile(sortedArr, p) {
   if (!sortedArr.length) return 0

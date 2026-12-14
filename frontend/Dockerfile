@@ -3,7 +3,7 @@ FROM node:24-bookworm-slim AS builder
 WORKDIR /build
 
 COPY package*.json ./
-RUN npm ci
+RUN npm config set registry https://registry.npmmirror.com && npm ci
 
 COPY . .
 RUN npm run build

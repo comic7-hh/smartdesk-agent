@@ -145,7 +145,7 @@ async function handleSend(text) {
       }
     )
   } catch (err) {
-    assistantMsg.content = `请求失败：${err.message}（请确认 Spring Boot 后端已在 8080 端口启动）`
+    assistantMsg.content = `请求失败：${err.message}（请确认 Spring Boot 后端已在 7777 端口启动）`
     sessionState.value = 'FAILED'
   } finally {
     assistantMsg.streaming = false

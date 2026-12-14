@@ -83,7 +83,7 @@ docker-compose ps
 * `Settings -> Build, Execution, Deployment -> Compiler -> Build project automatically`
 * `Settings -> Advanced Settings -> Allow auto-make to start even if developed application is currently running`
 
-运行 `SmartDeskApplication`（端口 `8080`），访问 `http://localhost:8080/api/health` 确认全组件 `UP`。
+运行 `SmartDeskApplication`（端口 `7777`），访问 `http://localhost:7777/api/health` 确认全组件 `UP`。
 
 ### 3. 启动前端（Vite HMR 热更新）
 ```powershell
@@ -95,7 +95,7 @@ npm run dev
 
 ### 4. 一键运行四维度压测套件
 ```powershell
-node benchmark/run-benchmark.mjs http://localhost:8080
+node benchmark/run-benchmark.mjs http://localhost:7777
 ```
 
 ---
@@ -113,18 +113,22 @@ OPENAI_EMBEDDING_MODEL=text-embedding-3-small
 
 ---
 
-## 三、全栈生产部署 & 零成本线上演示方案
+## 三、全栈 Docker 一键部署（5 容器 + 自动重建热重启）& 线上演示
 
-### 方式 A：2C4G 云服务器全栈 Docker Compose 一键部署（总内存上限 ~1.8GB）
+### 方式 A：全栈 5 容器部署（总内存上限 ~1.8GB，2C4G 云服务器友好）
 ```bash
 cp .env.example .env
+# 后台启动全部 5 个容器（PG + Redis + RabbitMQ + Backend:7777 + Frontend:8088）
 docker-compose -f docker-compose.prod.yml up -d --build
-# 浏览器访问 http://<服务器IP>:8088
+# 浏览器访问 http://localhost:8088 （后端 API 端口 7777）
+
+# 开发时监听前后端代码变更自动重建并重启容器（develop.watch）
+docker-compose -f docker-compose.prod.yml watch
 ```
 
 ### 方式 B：暂无云服务器？用 Cloudflare Tunnel 免费临时生成 HTTPS 公网演示链接
-本地跑通全栈（`5173` 开发端口或 `8088` 生产容器端口）后，安装 `cloudflared` 执行一行命令即可获得自带 HTTPS 的临时公网演示 URL（面试/答辩现场直接发给面试官体验）：
+本地启动全栈容器（`8088` 端口）后，安装 `cloudflared` 执行一行命令即可获得自带 HTTPS 的临时公网演示 URL（面试/答辩现场直接发给面试官体验）：
 ```powershell
 winget install --id Cloudflare.cloudflared
-cloudflared tunnel --url http://localhost:5173
+cloudflared tunnel --url http://localhost:8088
 ```
